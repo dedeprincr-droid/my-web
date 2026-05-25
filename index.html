@@ -1,33 +1,369 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My First Website</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMINENCE TECH // ATOMIC</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{
+background:#000;
+color:#0ff;
+font-family:Consolas,monospace;
+overflow-x:hidden;
+}
+
+/* BOOT */
+#boot{
+position:fixed;
+width:100%;
+height:100vh;
+background:#000;
+color:#0f0;
+padding:40px;
+z-index:999;
+font-size:14px;
+overflow:hidden;
+}
+#bootText{white-space:pre-line}
+
+/* CANVAS */
+canvas{
+position:fixed;
+top:0;
+left:0;
+}
+
+/* CORE */
+.eclipse{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:500px;
+height:500px;
+border-radius:50%;
+background:radial-gradient(circle,#001111 0%,#000 60%);
+box-shadow:0 0 200px #0ff;
+animation:pulse 8s infinite;
+z-index:-2;
+}
+@keyframes pulse{
+0%,100%{box-shadow:0 0 200px #0ff;}
+50%{box-shadow:0 0 350px #0ff;}
+}
+
+/* CURSOR */
+.cursor-glow{
+position:fixed;
+width:300px;
+height:300px;
+background:radial-gradient(circle, rgba(0,255,255,0.15) 0%, transparent 70%);
+pointer-events:none;
+z-index:9999;
+transform:translate(-50%,-50%);
+}
+
+/* NAV */
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:20px;
+text-align:center;
+background:rgba(0,0,0,0.7);
+z-index:10;
+}
+nav a{
+margin:0 20px;
+color:#0ff;
+text-decoration:none;
+}
+nav a:hover{text-shadow:0 0 15px #0ff}
+
+/* SECTION */
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:120px 20px;
+text-align:center;
+}
+
+/* CARD */
+.card{
+max-width:900px;
+padding:60px;
+border-radius:30px;
+background:rgba(0,255,255,0.05);
+box-shadow:0 0 40px #0ff;
+transition:0.3s;
+}
+.card:hover{box-shadow:0 0 60px #0ff;}
+
+/* WHATSAPP BUTTON */
+.whatsapp-btn{
+margin-top:30px;
+padding:15px 30px;
+border:1px solid #0ff;
+color:#0ff;
+text-decoration:none;
+display:inline-block;
+transition:0.3s;
+}
+.whatsapp-btn:hover{
+background:#0ff;
+color:#000;
+}
+
+/* REVEAL */
+.reveal{
+opacity:0;
+transform:translateY(60px);
+transition:0.6s;
+}
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+/* PASSWORD */
+#passwordScreen{
+display:none;
+position:fixed;
+width:100%;
+height:100vh;
+background:#000;
+z-index:20;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+/* WELCOME */
+#welcome{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:#000;
+position:fixed;
+width:100%;
+z-index:10;
+transition:0.5s;
+}
+#enterBtn{
+margin-top:40px;
+padding:15px 40px;
+border:1px solid #0ff;
+background:transparent;
+color:#0ff;
+cursor:pointer;
+display:none;
+}
+#enterBtn:hover{
+background:#0ff;
+color:#000;
+}
+</style>
 </head>
 
 <body>
 
-<header>
-    <h1>Welcome to My Website</h1>
-    <p>I’m learning coding 🚀</p>
-</header>
+<div id="boot"><div id="bootText"></div></div>
 
-<main>
-    <section>
-        <h2>About Me</h2>
-        <p>This is my first website using HTML, CSS, and JavaScript.</p>
-    </section>
+<canvas id="matrix"></canvas>
 
-    <button onclick="showMessage()">Click Me</button>
-</main>
+<div class="eclipse"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
 
-<footer>
-    <p>© 2026 My Website</p>
-</footer>
+<audio loop id="music">
+<source src="https://files.catbox.moe/o9baiv.mp3">
+</audio>
 
-<script src="script.js"></script>
+<div id="welcome">
+<h1 id="typing"></h1>
+<button id="enterBtn">ENTER THE GARDEN</button>
+</div>
+
+<div id="passwordScreen">
+<h2>ENTER GARDEN CODE</h2>
+<input type="password" id="passwordInput">
+<button id="accessBtn">ENTER</button>
+<p id="errorMsg"></p>
+</div>
+
+<nav>
+<a href="#home">HOME</a>
+<a href="#creations">CREATIONS</a>
+<a href="#about">ABOUT</a>
+</nav>
+
+<section id="home">
+<h2>THE EMINENCE</h2>
+<div class="card reveal">
+<p>I, The Eminence Himself, will rise beyond limits.
+Through code and raw talent, dominance is inevitable.</p>
+
+<a class="whatsapp-btn" href="https://wa.me/6285705640603" target="_blank">
+CONTACT ON WHATSAPP
+</a>
+
+</div>
+</section>
+
+<section id="creations">
+<h2>CREATIONS</h2>
+<div class="card reveal">
+<p>Automation systems, bots, and digital dominance tools are being built.</p>
+</div>
+</section>
+
+<section id="about">
+<h2>ABOUT</h2>
+<div class="card reveal">
+<p>Founded March 28th, 2026.
+Shadow — also known as Dedekuma Prince.</p>
+</div>
+</section>
+
+<script>
+
+/* DOM */
+const bootEl = document.getElementById("boot");
+const bootText = document.getElementById("bootText");
+const typing = document.getElementById("typing");
+const enterBtn = document.getElementById("enterBtn");
+const welcome = document.getElementById("welcome");
+const passwordScreen = document.getElementById("passwordScreen");
+const passwordInput = document.getElementById("passwordInput");
+const errorMsg = document.getElementById("errorMsg");
+const accessBtn = document.getElementById("accessBtn");
+const music = document.getElementById("music");
+const cursorGlow = document.getElementById("cursorGlow");
+
+/* BOOT */
+const bootLines=[
+"Initializing Garden Core...",
+"Loading Systems...",
+"Accessing Protocol...",
+"System Ready."
+];
+let b=0;
+function runBoot(){
+if(b<bootLines.length){
+bootText.innerHTML+=bootLines[b]+"\n";
+b++;
+setTimeout(runBoot,800);
+}else{
+setTimeout(()=>{bootEl.style.display="none";},1000);
+}}
+runBoot();
+
+/* GLITCH TEXT */
+function glitchText(el, text){
+let chars="ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
+let iterations=0;
+let interval=setInterval(()=>{
+el.innerText=text.split("").map((letter,index)=>{
+if(index<iterations){return text[index];}
+return chars[Math.floor(Math.random()*chars.length)];
+}).join("");
+
+if(iterations>=text.length){
+clearInterval(interval);
+enterBtn.style.display="inline-block";
+}
+iterations+=1/3;
+},30);
+}
+glitchText(typing,"WELCOME TO EMINENCE TECH");
+
+/* ENTER */
+enterBtn.onclick=()=>{
+welcome.style.opacity="0";
+setTimeout(()=>{
+welcome.style.display="none";
+passwordScreen.style.display="flex";
+},500);
+};
+
+/* PASSWORD */
+const secret = btoa("EMINENCE");
+
+function checkPassword(){
+if(btoa(passwordInput.value) === secret){
+errorMsg.style.color="#0f0";
+errorMsg.innerText="ACCESS GRANTED";
+
+setTimeout(()=>{
+passwordScreen.style.display="none";
+music.volume=0.5;
+music.play().catch(()=>{});
+},800);
+
+}else{
+errorMsg.style.color="red";
+errorMsg.innerText="ACCESS DENIED";
+}
+}
+accessBtn.onclick = checkPassword;
+
+passwordInput.addEventListener("keypress",e=>{
+if(e.key==="Enter")checkPassword();
+});
+
+/* MATRIX */
+const matrix=document.getElementById("matrix");
+const ctx=matrix.getContext("2d");
+
+function resize(){
+matrix.width=innerWidth;
+matrix.height=innerHeight;
+}
+resize();
+window.addEventListener("resize",resize);
+
+const letters="01EMINENCE";
+const fontSize=14;
+let columns = matrix.width/fontSize;
+let drops = Array(Math.floor(columns)).fill(1);
+
+setInterval(()=>{
+ctx.fillStyle="rgba(0,0,0,0.05)";
+ctx.fillRect(0,0,matrix.width,matrix.height);
+
+ctx.fillStyle="#0f0";
+ctx.font=fontSize+"px monospace";
+
+drops.forEach((y,i)=>{
+const text=letters[Math.random()*letters.length|0];
+ctx.fillText(text,i*fontSize,y*fontSize);
+if(y*fontSize>matrix.height&&Math.random()>0.975)drops[i]=0;
+drops[i]++;
+});
+},33);
+
+/* CURSOR */
+document.addEventListener("mousemove",e=>{
+cursorGlow.style.left=e.clientX+"px";
+cursorGlow.style.top=e.clientY+"px";
+});
+
+/* REVEAL */
+window.addEventListener("scroll",()=>{
+document.querySelectorAll(".reveal").forEach(el=>{
+if(el.getBoundingClientRect().top<window.innerHeight-100){
+el.classList.add("active");
+}
+});
+});
+
+</script>
 
 </body>
 </html>
